@@ -1,1 +1,1 @@
-{"name":"vitrin","version":"1.0.0","private":true,"description":"Vitrin — elan və xidmət saytı","main":"server.js","engines":{"node":">=22.5"},"scripts":{"start":"node --no-warnings server.js","test-pay":"PAYMENT_TEST=1 node --no-warnings server.js"}}
+{"name":"varmi","version":"1.0.0","private":true,"description":"Varmı? — elan və xidmət saytı","main":"server.js","engines":{"node":">=22.5"},"scripts":{"start":"node --no-warnings server.js","test-pay":"PAYMENT_TEST=1 node --no-warnings server.js"}}

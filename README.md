@@ -1,4 +1,4 @@
-# Vitrin — elan və xidmət saytı
+# Varmı? — elan və xidmət saytı
 
 Usta xidmətləri, evakuator, maşın satışı, geyim satışı, əmlak və başqa elanlar üçün sayt.
 Telefonda tətbiq kimi işləyir: brauzerdə "Ana ekrana əlavə et" seçəndə öz ikonu ilə açılır.
@@ -19,7 +19,7 @@ Sınaq ödənişi ilə yoxlamaq üçün: `npm run test-pay`
 
 ## Admin hesabı
 Sayt ilk dəfə işə düşəndə admin hesabı özü yaranır:
-- E-poçt: `admin@vitrin.az`
+- E-poçt: `admin@varmi.az`
 - Şifrə terminalda göstərilir və `data/admin-password.txt` faylına yazılır.
 Daxil olandan sonra Kabinet bölməsində şifrəni dəyişin və həmin faylı silin.
 Öz e-poçtunuzu və şifrənizi təyin etmək üçün saytı ilk dəfə belə işə salın:
@@ -29,8 +29,8 @@ Daxil olandan sonra Kabinet bölməsində şifrəni dəyişin və həmin faylı 
 Node.js dəstəkləyən istənilən hostinq uyğundur: Render, Railway, Fly.io, ya da öz VPS serveriniz.
 - Başlatma əmri: `npm start`
 - Daimi disk (persistent disk / volume) qoşun və `DATA_DIR` dəyişənini ona yönəldin. Verilənlər bazası və şəkillər oradadır.
-- Domen alın (məs. vitrin.az) və HTTPS-i aktiv edin.
-- HTTPS aktiv olandan sonra bu dəyişənləri yazın: `SITE_URL=https://vitrin.az` və `COOKIE_SECURE=1`
+- Domen alın (məs. varmi.az) və HTTPS-i aktiv edin.
+- HTTPS aktiv olandan sonra bu dəyişənləri yazın: `SITE_URL=https://varmi.az` və `COOKIE_SECURE=1`
 
 ## Ödəniş (abunəlik)
 Sayt kart nömrəsini heç vaxt özü qəbul etmir. İstifadəçi bankın təhlükəsiz səhifəsinə yönləndirilir.

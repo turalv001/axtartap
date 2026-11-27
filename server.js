@@ -1,4 +1,4 @@
-// Vitrin — elan və xidmət saytı (server)
+// Varmı? — elan və xidmət saytı (server)
 // Node.js 22.5+ tələb edir. Heç bir əlavə paket lazım deyil: `node server.js`
 'use strict';
 const http = require('node:http');
@@ -15,7 +15,7 @@ const SECURE = process.env.COOKIE_SECURE === '1';
 fs.mkdirSync(DATA, { recursive: true });
 
 // ---------- verilənlər bazası ----------
-const db = new DatabaseSync(path.join(DATA, 'vitrin.db'));
+const db = new DatabaseSync(path.join(DATA, 'varmi.db'));
 db.exec(`
 PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT, email TEXT UNIQUE, phone TEXT, pass TEXT,
@@ -39,7 +39,7 @@ const check = (p, h) => { const [s, k] = String(h).split(':'); if (!k) return fa
 
 // ---------- admin hesabı (ilk işə salınmada) ----------
 if (!q("SELECT 1 FROM users WHERE role='admin'").get()) {
-  const email = (process.env.ADMIN_EMAIL || 'admin@vitrin.az').toLowerCase();
+  const email = (process.env.ADMIN_EMAIL || 'admin@varmi.az').toLowerCase();
   const pass = process.env.ADMIN_PASSWORD || crypto.randomBytes(9).toString('base64url');
   q("INSERT INTO users(name,email,phone,pass,role,plan,until,created) VALUES(?,?,?,?, 'admin','biz',?,?)")
     .run('Administrator', email, '', hash(pass), Date.now() + 3650 * DAY, Date.now());
@@ -212,4 +212,4 @@ http.createServer(async (req, res) => {
     if (!e.code) console.error(e);
     send(e.code || 500, { error: e.code ? e.message : 'Server xətası' });
   }
-}).listen(PORT, () => console.log(`  Vitrin işləyir: http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`  Varmı? işləyir: http://localhost:${PORT}`));
