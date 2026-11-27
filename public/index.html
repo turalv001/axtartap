@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f4d3a">
-<title>AxtarTap — elanlar və xidmətlər</title>
+<title>Vitrin — elanlar və xidmətlər</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: canlı bazar, səmimi və etibarlı
-   IDEA: telefondakı elan tətbiqi — üstdə axtarış, altda tab menyu
+   IDEA: mağaza vitrini — telefondakı elan tətbiqi — üstdə axtarış, altda tab menyu
    PICTURE: yaşıl axtarış bandı, rəngli kateqoriya plitələri, foto kartlar
    COLOUR and TYPE: tünd yaşıl #0f4d3a, sarı #e8c547, ağ fon; Manrope
    LAYOUT: masaüstündə üst menyu, telefonda alt tab menyu; elan səhifəsi iki sütun */
@@ -119,13 +119,13 @@ pre,.scroll{overflow-x:auto}
 <body>
 <div class="demo" id="demo" hidden>Önizləmə rejimi: elanlar yalnız bu brauzerdə saxlanılır. Real saytda hamı eyni elanları görür.</div>
 <header>
-  <a class="logo" href="#home"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="9" fill="none" stroke="#e8c547" stroke-width="4"/><path d="M21 21l7 7" stroke="#e8c547" stroke-width="4" stroke-linecap="round"/></svg>AxtarTap</a>
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22l3 8H2z" fill="#e8c547"/><path d="M9 5h4.5l-1 8H8zM18.5 5H23l1 8h-4.5z" fill="#fff3c4"/><path d="M2 13a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0a3.5 3.5 0 0 0 7 0" fill="#e8c547"/><rect x="5.5" y="17.5" width="21" height="10" rx="2" fill="none" stroke="#e8c547" stroke-width="3"/></svg>Vitrin</a>
   <a class="btn hide" href="#plans">Biznes abunəlik</a>
   <span id="who" class="hide"></span>
   <a class="btn y hide" href="#post">+ Elan yerləşdir</a>
 </header>
 <main id="app"></main>
-<footer>© AxtarTap · Elan, usta və xidmət axtarışı · <a href="#plans">Abunəlik planları</a> · <a href="#rules">Qaydalar</a></footer>
+<footer>© Vitrin · Elan, usta və xidmət axtarışı · <a href="#plans">Abunəlik planları</a> · <a href="#rules">Qaydalar</a></footer>
 <nav class="bn" id="bn"></nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -186,7 +186,7 @@ const Server={state:()=>http('state'),ad:id=>http('ads/'+id),register:d=>http('r
  setStatus:(id,s)=>http('admin/ads/'+id,{status:s}),setUser:(id,d)=>http('admin/users/'+id,d),password:d=>http('password',d),profile:d=>http('profile',d)};
 const Local=(()=>{
  const now=Date.now(),day=864e5;let db=ls.get('db',null);
- if(!db){const u=[[1,'Administrator','admin@axtartap.az','+994 50 000 00 00','admin','biz'],[2,'Rəşad Usta','resad@mail.az','+994 55 412 33 21','user','std'],[3,'AvtoPlus Servis','avto@mail.az','+994 70 220 11 09','user','biz'],[4,'Leyla Moda','leyla@mail.az','+994 51 300 45 67','user','free'],[5,'Tural Evakuator','tural@mail.az','+994 77 555 12 12','user','std']];
+ if(!db){const u=[[1,'Administrator','admin@vitrin.az','+994 50 000 00 00','admin','biz'],[2,'Rəşad Usta','resad@mail.az','+994 55 412 33 21','user','std'],[3,'AvtoPlus Servis','avto@mail.az','+994 70 220 11 09','user','biz'],[4,'Leyla Moda','leyla@mail.az','+994 51 300 45 67','user','free'],[5,'Tural Evakuator','tural@mail.az','+994 77 555 12 12','user','std']];
   const S=[[2,'usta','Ev təmiri','xidmet','Mənzil təmiri açar təhvil, kafel, suvaq',25,'m²','Bakı','10 il təcrübə. Kafel, laminat, suvaq, rəngləmə. Material seçimində kömək edirəm.'],
   [5,'evak','24 saat','xidmet','Evakuator 24/7 — Bakı və Abşeron',30,'','Bakı','Gecə-gündüz xidmət. 20 dəqiqəyə ünvanda. Rayonlara da gedirik.'],
   [3,'avto','Diaqnostika','xidmet','Kompüter diaqnostikası və yağ dəyişmə',20,'','Bakı','Bütün markalar. Növbəsiz xidmət, orijinal yağlar.'],
@@ -333,7 +333,7 @@ V.plans=()=>{const m=S.me;
  $('#app').innerHTML=`<div class="wrap"><h2 style="font-size:30px">Biznes abunəlik</h2><p class="meta" style="max-width:62ch">Ustalar, evakuator sahibləri, avtosalonlar, geyim mağazaları və digər bizneslər abunə olaraq daha çox elan yerləşdirir və axtarışda önə çıxır.</p>
  <div class="plans">${PLANS.map(p=>`<div class="plan ${p.id==='std'?'hot':''}"><b style="font-size:20px">${p.name}</b><span class="big">${p.price} ₼<span class="meta" style="font-size:15px"> / ay</span></span><ul>${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
  ${m&&m.plan===p.id?`<span class="tag g">Cari plan${p.price?' · '+fmtD(m.until)+' qədər':''}</span>`:p.price?`<button class="btn p" data-buy="${p.id}">${m&&m.plan===p.id?'Uzat':'Abunə ol'}</button>`:''}</div>`).join('')}</div>
- <p class="note" style="margin-top:16px">Ödəniş bankın təhlükəsiz səhifəsində aparılır: kart nömrəsini orada yazırsınız, AxtarTap kart məlumatlarını görmür və saxlamır. Abunəlik 30 gün qüvvədədir.</p></div>`};
+ <p class="note" style="margin-top:16px">Ödəniş bankın təhlükəsiz səhifəsində aparılır: kart nömrəsini orada yazırsınız, Vitrin kart məlumatlarını görmür və saxlamır. Abunəlik 30 gün qüvvədədir.</p></div>`};
 async function buy(p){if(!S.me){after='plans';return go('login')}
  try{const r=await api.pay(p);if(r.url&&/^https:\/\//.test(r.url)){location.href=r.url;return}await load();toast('Abunəlik aktivləşdi');go('my')}catch(x){toast(x.message)}}
 let aTab='wait',AD=null;

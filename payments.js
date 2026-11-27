@@ -27,7 +27,7 @@ async function create(o) {
   //   method: 'POST',
   //   headers: { 'Content-Type': 'application/json', Authorization: process.env.PAY_SECRET },
   //   body: JSON.stringify({
-  //     amount: o.amount, currency: 'AZN', orderId: o.ref, description: 'AxtarTap abunəlik: ' + o.plan,
+  //     amount: o.amount, currency: 'AZN', orderId: o.ref, description: 'Vitrin abunəlik: ' + o.plan,
   //     approveURL: o.successUrl, cancelURL: o.successUrl.replace('#paid', '#plans'), callbackURL: o.callbackUrl,
   //   }),
   // });
