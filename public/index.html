@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4d3a">
+<title>AxtarTap — elanlar və xidmətlər</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: canlı bazar, səmimi və etibarlı
+   IDEA: telefondakı elan tətbiqi — üstdə axtarış, altda tab menyu
+   PICTURE: yaşıl axtarış bandı, rəngli kateqoriya plitələri, foto kartlar
+   COLOUR and TYPE: tünd yaşıl #0f4d3a, sarı #e8c547, ağ fon; Manrope
+   LAYOUT: masaüstündə üst menyu, telefonda alt tab menyu; elan səhifəsi iki sütun */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0c1411);--card:light-dark(#fff,#14201b);--ink:light-dark(#14201b,#e8eee9);--mute:light-dark(#5d6b64,#9aaba2);--line:light-dark(#e1e6df,#23332c);--soft:light-dark(#eef2ec,#1a2822);--g:#0f4d3a;--gi:light-dark(#0f4d3a,#7fd3ad);--y:#e8c547;--r:#c2412d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+a{color:var(--gi)}
+button,input,select,textarea{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.p{background:var(--g);color:#fff;border-color:var(--g)}.btn.y{background:var(--y);color:#14201b;border-color:var(--y)}.btn.d{color:var(--r)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn.w{width:100%}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.ad:focus-visible,.cat:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+header{background:var(--g);color:#fff;padding:10px max(4vw,14px);display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:800;font-size:22px;text-decoration:none;display:flex;gap:8px;align-items:center;margin-inline-end:auto;color:#fff;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+header .btn{border-color:#ffffff40;background:transparent;color:#fff}header .btn.y{background:var(--y);color:#14201b;border-color:var(--y)}
+.hero{background:var(--g);color:#fff;padding:18px max(4vw,14px) 30px}
+.hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.05;margin:0 0 16px;text-wrap:balance;max-width:18ch}
+.sbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;background:#fff;padding:8px;border-radius:16px;max-width:1040px}
+.sbar input,.sbar select{border:0;background:#f1f3ef;border-radius:10px;padding:0 12px;min-height:46px;color:#14201b}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px)}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:26px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;cursor:pointer;color:var(--ink);text-align:center;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.25;text-decoration:none}
+.cat i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.cat i svg{width:26px;height:26px}
+.cat.on{box-shadow:inset 0 0 0 2px var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;font-size:14px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;position:relative;text-decoration:none;color:inherit}
+.ad .ph{aspect-ratio:4/3;display:grid;place-items:center;background-size:cover;background-position:center}
+.ad .ph svg{width:44px;height:44px;opacity:.9}
+.ad .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.ad h3{margin:0;font-size:15px;line-height:1.3;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{font-weight:800;font-size:18px;white-space:nowrap}
+.meta{font-size:13px;color:var(--mute)}
+.badges{position:absolute;top:8px;inset-inline-start:8px;display:flex;gap:4px}
+.fav{position:absolute;top:6px;inset-inline-end:6px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffffd9;cursor:pointer;display:grid;place-items:center;color:#14201b}
+.fav.on{color:var(--r)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--y);color:#14201b;white-space:nowrap}
+.tag.g{background:#d9efe5;color:#0f4d3a}.tag.r{background:#f7ddd8;color:#9c2f1e}.tag.n{background:var(--soft);color:var(--ink)}
+.empty{padding:36px 16px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.detail{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;background:var(--soft)}
+.gal>div{flex:0 0 100%;aspect-ratio:4/3;scroll-snap-align:start;background-size:contain;background-repeat:no-repeat;background-position:center;display:grid;place-items:center}
+.gal svg{width:90px;height:90px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.panel h1{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0}
+.seller{display:flex;gap:10px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.desc{white-space:pre-wrap}
+.crumbs{font-size:14px;margin-bottom:12px;color:var(--mute)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.plan.hot{border:2px solid var(--g)}
+.plan .big{font-size:38px;font-weight:800;line-height:1}
+.plan ul{margin:0;padding-inline-start:18px;color:var(--mute);flex:1}
+form.f{display:grid;gap:14px;max-width:680px}
+label{display:grid;gap:4px;font-size:14px;font-weight:700}
+input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:120px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{display:block}.seg input{position:absolute;opacity:0;width:1px}
+.seg span{display:inline-flex;min-height:42px;align-items:center;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.seg input:checked+span{background:var(--g);color:#fff;border-color:var(--g)}
+.seg input:focus-visible+span{outline:3px solid var(--y)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs div{width:84px;height:84px;border-radius:10px;background-size:cover;background-position:center;position:relative}
+.thumbs button{position:absolute;top:2px;inset-inline-end:2px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer}
+.note{font-size:14px;color:var(--mute);background:var(--soft);border-radius:12px;padding:12px 14px}
+.err{color:var(--r);font-size:14px;min-height:1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.auth{max-width:440px;margin:0 auto}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#14201b;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw}
+.toast.on{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+.tabs .btn{flex:none}.tabs .on{background:var(--g);color:#fff;border-color:var(--g)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:14px}
+th{font-size:13px;color:var(--mute)}td .btn{margin:2px}
+.num{text-align:end;white-space:nowrap}
+nav.bn{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+nav.bn a{display:grid;justify-items:center;gap:2px;padding:8px 0 10px;font-size:12px;font-weight:700;color:var(--mute);text-decoration:none}
+nav.bn a svg{width:24px;height:24px}
+nav.bn a.on{color:var(--gi)}
+nav.bn a.plus svg{width:44px;height:44px;margin-top:-18px;background:var(--y);color:#14201b;border-radius:50%;padding:10px;box-shadow:0 4px 12px #0003}
+footer{border-top:1px solid var(--line);padding:22px max(4vw,14px);color:var(--mute);font-size:14px}
+.demo{background:var(--y);color:#14201b;font-size:13px;text-align:center;padding:6px 12px}
+pre,.scroll{overflow-x:auto}
+@media(min-width:901px){nav.bn{display:none}body{padding-bottom:0}.toast{bottom:24px}}
+@media(max-width:900px){header .hide{display:none}.detail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.sbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sbar input{grid-column:1/-1}.sbar .btn{grid-column:1/-1}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Önizləmə rejimi: elanlar yalnız bu brauzerdə saxlanılır. Real saytda hamı eyni elanları görür.</div>
+<header>
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="9" fill="none" stroke="#e8c547" stroke-width="4"/><path d="M21 21l7 7" stroke="#e8c547" stroke-width="4" stroke-linecap="round"/></svg>AxtarTap</a>
+  <a class="btn hide" href="#plans">Biznes abunəlik</a>
+  <span id="who" class="hide"></span>
+  <a class="btn y hide" href="#post">+ Elan yerləşdir</a>
+</header>
+<main id="app"></main>
+<footer>© AxtarTap · Elan, usta və xidmət axtarışı · <a href="#plans">Abunəlik planları</a> · <a href="#rules">Qaydalar</a></footer>
+<nav class="bn" id="bn"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)?u:'';
+const P='<path d="',E='"/>';
+const IC={
+ usta:P+'M14 6l4 4-9 9H5v-4z M13 7l2-2 4 4-2 2'+E, avto:P+'M3 16h18l-2-6H5z M5 16v3 M19 16v3'+E+'<circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>',
+ evak:P+'M2 16h11V9h4l4 4v3h-3 M2 16l6-7h3'+E+'<circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+ masin:P+'M5 11l2-5h10l2 5 M3 11h18v6H3z'+E+'<circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+ geyim:P+'M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z'+E, emlak:P+'M3 11 12 4l9 7v9H3z M9 20v-6h6v6'+E,
+ elek:P+'M7 3h10v18H7z M11 18h2'+E, ev:P+'M4 12h16v6H4z M6 12V8h12v4 M6 18v2 M18 18v2'+E,
+ das:P+'M2 7h12v9H2z M14 10h5l3 3v3h-8'+E+'<circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>',
+ tem:P+'M12 3v8 M7 11h10l-1 10H8z M9 15h6'+E, goz:P+'M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z'+E,
+ tehsil:P+'M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5'+E, it:P+'M3 5h18v11H3z M8 20h8 M12 16v4 M9 9l-2 2 2 2 M15 9l2 2-2 2'+E,
+ tedbir:P+'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z'+E, is:P+'M3 8h18v12H3z M8 8V5h8v3 M3 13h18'+E,
+ heyvan:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/>'+P+'M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 2-2 1-4 0-4-2z'+E,
+ home:P+'M3 11 12 4l9 7v9h-6v-6H9v6H3z'+E, search:'<circle cx="11" cy="11" r="7"/>'+P+'M16 16l5 5'+E, plus:P+'M12 5v14 M5 12h14'+E,
+ heart:P+'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z'+E, user:'<circle cx="12" cy="8" r="4"/>'+P+'M4 21c1-5 5-7 8-7s7 2 8 7'+E};
+const svg=(k,c='currentColor',w=1.9)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||''}</svg>`;
+const CATS=[
+ ['usta','Usta xidmətləri','#0f4d3a',['Ev təmiri','Santexnik','Elektrik','Kondisioner','Mebel ustası','Qapı və pəncərə','Kombi ustası']],
+ ['avto','Avto xidmətlər','#2d4a8a',['Avtoservis','Kuzov və boya','Təkər xidməti','Avtoyuma','Diaqnostika','Sürücü kursu']],
+ ['evak','Evakuator','#c2412d',['Şəhərdaxili','Rayonlara','Yük maşını daşıma','24 saat']],
+ ['masin','Maşın satışı','#25313d',['Minik avtomobili','Yük maşını','Motosiklet','Ehtiyat hissələri','Təkər və disk','Kirayə']],
+ ['geyim','Geyim satışı','#a3416b',['Qadın geyimi','Kişi geyimi','Uşaq geyimi','Ayaqqabı','Çanta və aksesuar','Toy geyimi']],
+ ['emlak','Daşınmaz əmlak','#7a4b2a',['Mənzil satışı','Kirayə','Həyət evi','Torpaq','Ofis və obyekt']],
+ ['elek','Elektronika','#1f6f8b',['Telefon','Kompüter','Məişət texnikası','TV və audio','Oyun konsolu']],
+ ['ev','Ev və bağ','#5b7a2a',['Mebel','Tikinti materialı','Bağ və həyət','Mətbəx əşyaları']],
+ ['das','Yükdaşıma','#8a5a1f',['Ev köçürmə','Yük daşıma','Yükçü xidməti']],
+ ['tem','Təmizlik','#2f8a7a',['Ev təmizliyi','Ofis təmizliyi','Xalça yuma','Təmirdən sonra']],
+ ['goz','Gözəllik və sağlamlıq','#b0527a',['Bərbər','Manikür','Kosmetoloq','Masaj','Kosmetika satışı']],
+ ['tehsil','Təhsil və kurslar','#5a3d8a',['Repetitor','Dil kursu','IT kursu','Musiqi dərsi']],
+ ['it','IT və dizayn','#334155',['Sayt hazırlanması','Dizayn','SMM','Kompüter təmiri']],
+ ['tedbir','Tədbirlər','#b8860b',['Toy və nişan','Foto və video','Aparıcı','Catering']],
+ ['is','İş elanları','#3d5a80',['Vakansiya','İş axtarıram (CV)','Part-time']],
+ ['heyvan','Heyvanlar','#6b8e23',['İt','Pişik','Quş','Baytar xidməti']]];
+const CAT=k=>CATS.find(c=>c[0]===k);
+const CITIES=['Bakı','Sumqayıt','Gəncə','Xırdalan','Lənkəran','Şəki','Mingəçevir','Quba','Şirvan','Naxçıvan','Qəbələ','Masallı'];
+const TYPES={xidmet:'Xidmət',satis:'Satış',vakansiya:'Vakansiya'};
+const PLANS=[{id:'free',name:'Pulsuz',price:0,limit:3,feat:['3 aktiv elan','Standart görünmə']},
+ {id:'std',name:'Usta',price:15,limit:20,feat:['20 aktiv elan','"Usta" nişanı','Kateqoriyada önə çıxma']},
+ {id:'biz',name:'Biznes',price:39,limit:1000,feat:['Limitsiz elan','"VIP" nişanı','Axtarışda ən yuxarıda','Mağaza / şirkət profili']}];
+const PL=id=>PLANS.find(p=>p.id===id)||PLANS[0];
+const fmtD=t=>new Date(t).toLocaleDateString('az-AZ');
+const money=v=>Number(v).toLocaleString('az-AZ')+' ₼';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const ls={get(k,d){try{const v=localStorage.getItem('at_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('at_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- API: real server (/api) or local preview ---------- */
+const http=async(path,body,method)=>{const r=await fetch('api/'+path,{method:method||(body?'POST':'GET'),headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+ const j=await r.json().catch(()=>({error:'Server xətası'}));if(!r.ok)throw new Error(j.error||'Xəta');return j};
+const Server={state:()=>http('state'),ad:id=>http('ads/'+id),register:d=>http('register',d),login:d=>http('login',d),logout:()=>http('logout',{}),
+ post:d=>http('ads',d),del:id=>http('ads/'+id,null,'DELETE'),pay:p=>http('pay/'+p,{}),admin:()=>http('admin'),
+ setStatus:(id,s)=>http('admin/ads/'+id,{status:s}),setUser:(id,d)=>http('admin/users/'+id,d),password:d=>http('password',d),profile:d=>http('profile',d)};
+const Local=(()=>{
+ const now=Date.now(),day=864e5;let db=ls.get('db',null);
+ if(!db){const u=[[1,'Administrator','admin@axtartap.az','+994 50 000 00 00','admin','biz'],[2,'Rəşad Usta','resad@mail.az','+994 55 412 33 21','user','std'],[3,'AvtoPlus Servis','avto@mail.az','+994 70 220 11 09','user','biz'],[4,'Leyla Moda','leyla@mail.az','+994 51 300 45 67','user','free'],[5,'Tural Evakuator','tural@mail.az','+994 77 555 12 12','user','std']];
+  const S=[[2,'usta','Ev təmiri','xidmet','Mənzil təmiri açar təhvil, kafel, suvaq',25,'m²','Bakı','10 il təcrübə. Kafel, laminat, suvaq, rəngləmə. Material seçimində kömək edirəm.'],
+  [5,'evak','24 saat','xidmet','Evakuator 24/7 — Bakı və Abşeron',30,'','Bakı','Gecə-gündüz xidmət. 20 dəqiqəyə ünvanda. Rayonlara da gedirik.'],
+  [3,'avto','Diaqnostika','xidmet','Kompüter diaqnostikası və yağ dəyişmə',20,'','Bakı','Bütün markalar. Növbəsiz xidmət, orijinal yağlar.'],
+  [3,'masin','Minik avtomobili','satis','Toyota Prius, 2016, hibrid',21500,'','Bakı','Yürüş 148 000 km. Rəngi ağ. Vəziyyəti əla, barter yoxdur.'],
+  [4,'geyim','Qadın geyimi','satis','Qadın paltoları — yeni kolleksiya',89,'','Gəncə','S, M, L ölçülər. Rayonlara çatdırılma var.'],
+  [2,'usta','Santexnik','xidmet','Santexnik — kombi, kran, unitaz',15,'çağırış','Xırdalan','Kombi quraşdırılması və təmiri. Şəhər daxili gəliş.'],
+  [4,'geyim','Ayaqqabı','satis','Uşaq idman ayaqqabıları',35,'','Sumqayıt','25–35 ölçülər. Yeni, qutusunda.'],
+  [5,'evak','Rayonlara','xidmet','Evakuator rayonlara — sərfəli qiymət',120,'','Sumqayıt','Bütün rayonlara daşıma. Qiymət məsafəyə görə dəyişir.'],
+  [3,'is','Vakansiya','vakansiya','Avtoservisə usta köməkçisi tələb olunur',800,'aylıq','Bakı','Təcrübəli namizədlər üstünlük təşkil edir. 6/1 qrafik.'],
+  [2,'das','Ev köçürmə','xidmet','Ev köçürmə, mebel söküb-yığma',40,'','Bakı','Furqon və yükçülər. Sığortalı daşıma.'],
+  [4,'goz','Manikür','xidmet','Manikür və pedikür evə gəlişlə',25,'','Bakı','Gel lak, dizayn. Steril alətlər.'],
+  [3,'elek','Telefon','satis','iPhone 13, 128 GB, ideal vəziyyət',980,'','Bakı','Batareya 89%. Qutusu və adapteri var.']];
+  db={users:u.map(x=>({id:x[0],name:x[1],email:x[2],pass:x[0]===1?'Admin2026!':'123456',phone:x[3],role:x[4],plan:x[5],until:x[5]==='free'?0:now+(x[0]===1?3650:25)*day,blocked:0,created:now-30*day})),
+   ads:S.map((a,i)=>({id:i+1,uid:a[0],cat:a[1],sub:a[2],type:a[3],title:a[4],price:a[5],unit:a[6],city:a[7],desc:a[8],phone:'',photos:[],status:'ok',views:30+i*23%170,created:now-i*day*0.7})),
+   pays:[{id:1,uid:2,plan:'std',amount:15,date:now-9*day,ref:'TEST-1001',status:'paid'},{id:2,uid:3,plan:'biz',amount:39,date:now-4*day,ref:'TEST-1002',status:'paid'}],me:null,seq:100};ls.set('db',db)}
+ const save=()=>ls.set('db',db),U=id=>db.users.find(u=>u.id===id),act=u=>u&&u.plan!=='free'&&u.until>Date.now()?u.plan:'free';
+ const pub=u=>u&&{id:u.id,name:u.name,phone:u.phone,email:u.email,role:u.role,plan:act(u),until:u.until,created:u.created};
+ const full=a=>{const u=U(a.uid);return{...a,seller:{name:u?.name,plan:act(u),phone:a.phone||u?.phone,since:u?.created}}};
+ const me=()=>U(db.me),need=()=>{if(!me())throw new Error('Əvvəlcə daxil olun');return me()},adm=()=>{const u=need();if(u.role!=='admin')throw new Error('İcazə yoxdur');return u};
+ const A=async f=>{const r=f();save();return JSON.parse(JSON.stringify(r))};
+ return{local:1,
+  state:()=>A(()=>{const m=me();return{me:pub(m),ads:db.ads.filter(a=>a.status==='ok'||(m&&a.uid===m.id)).map(full)}}),
+  ad:id=>A(()=>{const a=db.ads.find(a=>a.id===+id);if(!a)throw new Error('Elan tapılmadı');if(a.status==='ok')a.views++;return full(a)}),
+  register:d=>A(()=>{const e=String(d.email).trim().toLowerCase();if(db.users.some(u=>u.email===e))throw new Error('Bu e-poçt artıq qeydiyyatdadır');const u={id:++db.seq,name:d.name,phone:d.phone,email:e,pass:d.pass,role:'user',plan:'free',until:0,blocked:0,created:Date.now()};db.users.push(u);db.me=u.id;return{me:pub(u)}}),
+  login:d=>A(()=>{const u=db.users.find(u=>u.email===String(d.email).trim().toLowerCase()&&u.pass===d.pass);if(!u)throw new Error('E-poçt və ya şifrə səhvdir');if(u.blocked)throw new Error('Hesabınız bloklanıb');db.me=u.id;return{me:pub(u)}}),
+  logout:()=>A(()=>{db.me=null;return{}}),
+  post:d=>A(()=>{const u=need();const lim=PL(act(u)).limit;if(db.ads.filter(a=>a.uid===u.id&&a.status!=='no').length>=lim)throw new Error('LIMIT');const a={...d,id:++db.seq,uid:u.id,price:+d.price,status:u.role==='admin'?'ok':'wait',views:0,created:Date.now()};db.ads.unshift(a);return full(a)}),
+  del:id=>A(()=>{const u=need();const a=db.ads.find(a=>a.id===+id);if(!a||(a.uid!==u.id&&u.role!=='admin'))throw new Error('İcazə yoxdur');db.ads=db.ads.filter(x=>x!==a);return{}}),
+  pay:p=>A(()=>{const u=need(),pl=PL(p);if(!pl.price)throw new Error('Plan tapılmadı');u.until=Math.max(Date.now(),u.plan===p?u.until:0)+30*864e5;u.plan=p;db.pays.unshift({id:++db.seq,uid:u.id,plan:p,amount:pl.price,date:Date.now(),ref:'TEST-'+db.seq,status:'paid'});return{paid:true}}),
+  admin:()=>A(()=>{adm();return{users:db.users.map(u=>({...pub(u),blocked:u.blocked,ads:db.ads.filter(a=>a.uid===u.id).length})),ads:db.ads.map(full),pays:db.pays.map(p=>({...p,name:U(p.uid)?.name}))}}),
+  setStatus:(id,s)=>A(()=>{adm();db.ads.find(a=>a.id===+id).status=s;return{}}),
+  setUser:(id,d)=>A(()=>{adm();const u=U(+id);if('blocked'in d)u.blocked=d.blocked?1:0;if(d.plan){u.plan=d.plan;u.until=d.plan==='free'?0:Date.now()+30*864e5}return{}}),
+  password:d=>A(()=>{const u=need();if(u.pass!==d.old)throw new Error('Köhnə şifrə səhvdir');u.pass=d.pass;return{}}),
+  profile:d=>A(()=>{const u=need();u.name=d.name;u.phone=d.phone;return{}}),
+  reset:()=>{try{localStorage.removeItem('at_db')}catch(e){}}};
+})();
+let api=Server;
+
+/* ---------- state ---------- */
+let S={me:null,ads:[]},favs=ls.get('favs',[]),F={q:'',city:'',sort:'new',type:'',sub:''};
+const load=async()=>{S=await api.state();header()};
+const plan=u=>u?.plan||'free';
+const rank={biz:2,std:1,free:0};
+
+function header(){
+ const m=S.me;
+ $('#who').innerHTML=m?`${m.role==='admin'?'<a class="btn" href="#admin">Admin</a> ':''}<a class="btn" href="#my">${esc(m.name.split(' ')[0])}</a>`:'<a class="btn" href="#login">Daxil ol</a>';
+ const v=location.hash.slice(1)||'home';
+ const N=[['home','home','Əsas'],['search','search','Axtar'],['post','plus','Elan ver'],['fav','heart','Seçilmiş'],[m?(m.role==='admin'?'admin':'my'):'login','user',m?(m.role==='admin'?'Admin':'Kabinet'):'Giriş']];
+ $('#bn').innerHTML=N.map(n=>`<a href="#${n[0]}" class="${n[1]==='plus'?'plus':''} ${v.startsWith(n[0])?'on':''}">${svg(n[1])}${n[2]}</a>`).join('');
+}
+function card(a,own){
+ const c=CAT(a.cat)||CATS[0],ph=safeImg(a.photos?.[0]),pl=a.seller?.plan,f=favs.includes(a.id);
+ const st=!own?'':a.status==='ok'?'<span class="tag g">Aktiv</span>':a.status==='wait'?'<span class="tag">Yoxlamada</span>':'<span class="tag r">Rədd edildi</span>';
+ return `<a class="ad" href="#ad-${a.id}"><div class="ph" style="${ph?`background-image:url(${ph})`:`background:${c[2]}`}">${ph?'':svg(a.cat,'#fff',1.5)}</div>
+ <span class="badges">${st}${pl==='biz'?'<span class="tag">VIP</span>':pl==='std'?'<span class="tag g">Usta</span>':''}</span>
+ <button class="fav ${f?'on':''}" data-fav="${a.id}" aria-label="Seçilmişlərə əlavə et">${svg('heart',f?'#c2412d':'currentColor')}</button>
+ <div class="bd"><span class="pr">${money(a.price)}${a.unit?` <span class="meta">/ ${esc(a.unit)}</span>`:''}</span><h3>${esc(a.title)}</h3>
+ <span class="meta">${esc(a.city)} · ${fmtD(a.created)}</span></div></a>`}
+const filtered=cat=>{let l=S.ads.filter(a=>a.status==='ok'&&(!cat||a.cat===cat)&&(!F.sub||a.sub===F.sub)&&(!F.type||a.type===F.type)&&(!F.city||a.city===F.city)&&(!F.q||(a.title+' '+a.desc+' '+a.sub).toLocaleLowerCase('az').includes(F.q.toLocaleLowerCase('az'))));
+ return l.sort((a,b)=>F.sort==='lo'?a.price-b.price:F.sort==='hi'?b.price-a.price:(rank[plan(b.seller)]-rank[plan(a.seller)])||b.created-a.created)};
+const sbar=()=>`<div class="sbar"><input id="q" value="${esc(F.q)}" placeholder="Usta, evakuator, maşın, palto..." aria-label="Axtarış" enterkeyhint="search">
+ <select id="city" aria-label="Şəhər"><option value="">Bütün şəhərlər</option>${CITIES.map(c=>`<option ${F.city===c?'selected':''}>${c}</option>`).join('')}</select>
+ <select id="sort" aria-label="Sıralama"><option value="new">Ən yenilər</option><option value="lo" ${F.sort==='lo'?'selected':''}>Ucuzdan bahaya</option><option value="hi" ${F.sort==='hi'?'selected':''}>Bahadan ucuza</option></select>
+ <button class="btn p" id="go">Axtar</button></div>`;
+const bindS=cb=>{const r=()=>{F.q=$('#q').value;F.city=$('#city').value;F.sort=$('#sort').value;cb()};$('#q').oninput=()=>{F.q=$('#q').value;cb(1)};$('#city').onchange=r;$('#sort').onchange=r;$('#go').onclick=r};
+const catTiles=on=>CATS.map(c=>`<a class="cat ${on===c[0]?'on':''}" href="#c-${c[0]}"><i style="background:${c[2]}">${svg(c[0],'#fff')}</i>${c[1]}</a>`).join('');
+
+const V={};
+V.home=()=>{$('#app').innerHTML=`<section class="hero"><h1>Usta, xidmət və satış elanları — hamısı bir yerdə</h1>${sbar()}</section>
+ <div class="wrap"><h2>Kateqoriyalar</h2><div class="cats">${catTiles()}</div>
+ <div class="chips" id="types"></div><h2 id="lt"></h2><div class="grid" id="ads"></div></div>`;
+ const list=()=>{const l=filtered();$('#lt').textContent=(F.q||F.city||F.type?'Axtarış nəticələri':'Son elanlar')+` · ${l.length}`;
+  $('#ads').innerHTML=l.length?l.map(a=>card(a)).join(''):'<div class="empty">Uyğun elan tapılmadı. Filtri dəyişin və ya <a href="#post">ilk elanı siz yerləşdirin</a>.</div>';
+  $('#types').innerHTML=[['','Hamısı'],...Object.entries(TYPES)].map(t=>`<button class="chip ${F.type===t[0]?'on':''}" data-type="${t[0]}">${t[1]}</button>`).join('')};
+ bindS(list);list()};
+V.search=()=>{V.home();$('#q').focus()};
+V.c=k=>{const c=CAT(k);if(!c)return V.home();
+ $('#app').innerHTML=`<section class="hero"><div class="crumbs" style="color:#ffffffb0"><a href="#home" style="color:#fff">Əsas</a> › ${c[1]}</div><h1>${c[1]}</h1>${sbar()}</section>
+ <div class="wrap"><div class="chips" id="subs"></div><h2 id="lt"></h2><div class="grid" id="ads"></div><h2 style="margin-top:30px">Digər kateqoriyalar</h2><div class="cats">${catTiles(k)}</div></div>`;
+ const list=()=>{const l=filtered(k);$('#lt').textContent=`${F.sub||c[1]} · ${l.length} elan`;
+  $('#subs').innerHTML=['',...c[3]].map(s=>`<button class="chip ${F.sub===s?'on':''}" data-sub="${esc(s)}">${s||'Hamısı'}</button>`).join('');
+  $('#ads').innerHTML=l.length?l.map(a=>card(a)).join(''):'<div class="empty">Bu bölmədə hələ elan yoxdur. <a href="#post">Elan yerləşdirin</a>.</div>'};
+ bindS(list);list()};
+V.ad=async id=>{$('#app').innerHTML='<div class="wrap"><div class="empty">Yüklənir…</div></div>';
+ let a;try{a=await api.ad(id)}catch(e){$('#app').innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}. <a href="#home">Əsas səhifəyə qayıt</a></div></div>`;return}
+ const c=CAT(a.cat)||CATS[0],ph=(a.photos||[]).map(safeImg).filter(Boolean),s=a.seller||{},f=favs.includes(a.id),tel=String(s.phone||'');
+ const sim=S.ads.filter(x=>x.cat===a.cat&&x.id!==a.id&&x.status==='ok').slice(0,4);
+ $('#app').innerHTML=`<div class="wrap"><div class="crumbs"><a href="#home">Əsas</a> › <a href="#c-${c[0]}">${c[1]}</a> › ${esc(a.sub)}</div>
+ <div class="detail"><div><div class="gal">${ph.length?ph.map(p=>`<div style="background-image:url(${p})"></div>`).join(''):`<div style="background:${c[2]}">${svg(a.cat,'#fff',1.3)}</div>`}</div>
+ ${ph.length>1?`<p class="meta">${ph.length} şəkil — sürüşdürün</p>`:''}<div class="card" style="margin-top:14px"><h2>Təsvir</h2><div class="desc">${esc(a.desc)}</div></div></div>
+ <aside class="panel"><span><span class="tag n">${esc(TYPES[a.type]||'Elan')}</span> ${a.status!=='ok'?'<span class="tag">Yoxlamada</span>':''}</span><h1>${esc(a.title)}</h1>
+ <span class="pr" style="font-size:30px">${money(a.price)}${a.unit?` <span class="meta">/ ${esc(a.unit)}</span>`:''}</span>
+ <span class="meta">${esc(a.city)} · ${fmtD(a.created)} · ${a.views} baxış · №${a.id}</span>
+ <div class="seller"><span class="av">${esc((s.name||'?')[0])}</span><div><b>${esc(s.name)}</b> ${s.plan==='biz'?'<span class="tag">VIP</span>':s.plan==='std'?'<span class="tag g">Usta</span>':''}<br><span class="meta">${s.since?'Saytda: '+fmtD(s.since)+'-dən':''}</span></div></div>
+ <button class="btn p w" id="tel">${svg('user','#fff')} <span>${esc(tel.slice(0,8))} ** ** — nömrəni göstər</span></button>
+ <button class="btn w ${f?'d':''}" data-fav="${a.id}">${svg('heart')} ${f?'Seçilmişlərdən çıxar':'Seçilmişlərə əlavə et'}</button>
+ <button class="btn w" id="share">Linki kopyala</button>
+ ${S.me&&(S.me.id===a.uid||S.me.role==='admin')?`<button class="btn w d" data-del="${a.id}">Elanı sil</button>`:''}
+ <p class="note">Təhlükəsizlik: əvvəlcədən pul köçürməyin, malı görüb yoxlayandan sonra ödəyin.</p></aside></div>
+ ${sim.length?`<h2 style="margin-top:28px">Oxşar elanlar</h2><div class="grid">${sim.map(x=>card(x)).join('')}</div>`:''}</div>`;
+ $('#tel').onclick=()=>{$('#tel span').textContent=tel;$('#tel').onclick=null};
+ $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link kopyalandı')}catch(e){toast('Kopyalamaq alınmadı')}}};
+V.login=reg=>{if(S.me)return go('my');
+ $('#app').innerHTML=`<div class="wrap"><div class="card auth"><h2>${reg?'Qeydiyyat':'Hesaba daxil ol'}</h2><form class="f" id="af">
+ ${reg?'<label>Ad, soyad və ya şirkət adı<input name="name" required maxlength="60" autocomplete="name"></label><label>Telefon<input name="phone" required type="tel" placeholder="+994 50 123 45 67" autocomplete="tel"></label>':''}
+ <label>E-poçt<input name="email" type="email" required autocomplete="username"></label><label>Şifrə<input name="pass" type="password" required minlength="6" autocomplete="${reg?'new-password':'current-password'}"></label>
+ <div class="err" id="ae"></div><button class="btn p">${reg?'Qeydiyyatdan keç':'Daxil ol'}</button></form>
+ <p style="text-align:center">${reg?'Hesabınız var? <a href="#login">Daxil olun</a>':'Hesabınız yoxdur? <a href="#register">Qeydiyyatdan keçin</a>'}</p></div></div>`;
+ $('#af').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));try{await (reg?api.register(d):api.login(d));await load();toast('Xoş gəldiniz!');go(S.me.role==='admin'?'admin':(after||'my'));after=''}catch(x){$('#ae').textContent=x.message}}};
+V.register=()=>V.login(1);
+let after='',photos=[];
+V.post=()=>{if(!S.me){after='post';toast('Elan vermək üçün daxil olun');return go('login')}photos=[];
+ $('#app').innerHTML=`<div class="wrap"><h2 style="font-size:28px">Yeni elan</h2><form class="f card" id="pf">
+ <div class="seg" role="radiogroup" aria-label="Elan növü">${Object.entries(TYPES).map(([k,v],i)=>`<label><input type="radio" name="type" value="${k}" ${i?'':'checked'}><span>${v}</span></label>`).join('')}</div>
+ <div class="row2"><label>Kateqoriya<select name="cat" id="pc">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></label><label>Alt kateqoriya<select name="sub" id="ps"></select></label></div>
+ <label>Başlıq<input name="title" required maxlength="90" placeholder="Məs: Evakuator 24/7, Toyota Prius 2016, kafel ustası"></label>
+ <div class="row2"><label>Qiymət (₼)<input name="price" type="number" min="0" step="1" required inputmode="numeric"></label><label>Vahid (istəyə görə)<input name="unit" maxlength="20" placeholder="m², saat, çağırış, aylıq"></label></div>
+ <div class="row2"><label>Şəhər<select name="city">${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></label><label>Əlaqə nömrəsi<input name="phone" type="tel" value="${esc(S.me.phone)}"></label></div>
+ <label>Təsvir<textarea name="desc" required maxlength="3000" placeholder="Xidmət və ya malın ətraflı təsviri, iş saatları, çatdırılma..."></textarea></label>
+ <label>Şəkillər (8-ə qədər)<input type="file" accept="image/*" multiple id="pp"></label><div class="thumbs" id="th"></div>
+ <p class="note">Elan moderator yoxlamasından sonra dərc olunur. Planınız: <b>${PL(plan(S.me)).name}</b> — ${PL(plan(S.me)).limit} aktiv elan. <a href="#plans">Limiti artır</a></p>
+ <div class="err" id="pe"></div><button class="btn p" id="pb">Elanı dərc et</button></form></div>`;
+ const subs=()=>{$('#ps').innerHTML=CAT($('#pc').value)[3].map(s=>`<option>${s}</option>`).join('')};$('#pc').onchange=subs;subs();
+ const th=()=>{$('#th').innerHTML=photos.map((p,i)=>`<div style="background-image:url(${p})"><button type="button" data-rm="${i}" aria-label="Şəkli sil">×</button></div>`).join('')};
+ $('#th').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){photos.splice(+b.dataset.rm,1);th()}};
+ $('#pp').onchange=async e=>{for(const f of [...e.target.files].slice(0,8-photos.length)){try{photos.push(await shrink(f))}catch(x){toast('Şəkil oxunmadı')}}e.target.value='';th()};
+ $('#pf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.photos=photos;$('#pb').disabled=true;
+  try{const a=await api.post(d);await load();toast(a.status==='ok'?'Elan dərc olundu':'Elan yoxlamaya göndərildi');go('my')}
+  catch(x){$('#pb').disabled=false;if(x.message==='LIMIT'){$('#pe').innerHTML='Elan limitiniz doldu. <a href="#plans">Abunəliyi yüksəldin</a>.'}else $('#pe').textContent=x.message}}};
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78))};i.src=r.result};r.readAsDataURL(f)});
+V.fav=()=>{const l=S.ads.filter(a=>favs.includes(a.id));$('#app').innerHTML=`<div class="wrap"><h2 style="font-size:28px">Seçilmişlər</h2><div class="grid">${l.length?l.map(a=>card(a)).join(''):'<div class="empty">Bəyəndiyiniz elanlardakı ürək işarəsinə basın — burada görünəcək.</div>'}</div></div>`};
+V.my=()=>{const m=S.me;if(!m)return go('login');const p=PL(m.plan),l=S.ads.filter(a=>a.uid===m.id);
+ $('#app').innerHTML=`<div class="wrap"><h2 style="font-size:28px">Kabinet</h2>
+ <div class="stats"><div class="stat"><b>${esc(p.name)}</b><span>${p.price?'Abunəlik '+fmtD(m.until)+' qədər':'Pulsuz plan'} · <a href="#plans">dəyiş</a></span></div><div class="stat"><b>${l.length} / ${p.limit>999?'∞':p.limit}</b><span>Elanlarım</span></div><div class="stat"><b>${l.reduce((s,a)=>s+a.views,0)}</b><span>Ümumi baxış</span></div></div>
+ <h2>Elanlarım</h2><div class="grid">${l.length?l.map(a=>card(a,1)).join(''):'<div class="empty">Hələ elanınız yoxdur. <a href="#post">İlk elanı yerləşdirin</a>.</div>'}</div>
+ <div class="row2" style="margin-top:28px"><form class="f card" id="pr"><h2>Profil</h2><label>Ad<input name="name" value="${esc(m.name)}" required></label><label>Telefon<input name="phone" value="${esc(m.phone)}" required></label><button class="btn p">Yadda saxla</button></form>
+ <form class="f card" id="pw"><h2>Şifrəni dəyiş</h2><label>Köhnə şifrə<input name="old" type="password" required autocomplete="current-password"></label><label>Yeni şifrə<input name="pass" type="password" minlength="8" required autocomplete="new-password"></label><div class="err" id="we"></div><button class="btn p">Dəyiş</button></form></div>
+ <p><button class="btn d" id="out">Hesabdan çıx</button></p></div>`;
+ $('#pr').onsubmit=async e=>{e.preventDefault();try{await api.profile(Object.fromEntries(new FormData(e.target)));await load();toast('Yadda saxlanıldı')}catch(x){toast(x.message)}};
+ $('#pw').onsubmit=async e=>{e.preventDefault();try{await api.password(Object.fromEntries(new FormData(e.target)));e.target.reset();toast('Şifrə dəyişdirildi')}catch(x){$('#we').textContent=x.message}};
+ $('#out').onclick=async()=>{await api.logout();await load();go('home')}};
+V.plans=()=>{const m=S.me;
+ $('#app').innerHTML=`<div class="wrap"><h2 style="font-size:30px">Biznes abunəlik</h2><p class="meta" style="max-width:62ch">Ustalar, evakuator sahibləri, avtosalonlar, geyim mağazaları və digər bizneslər abunə olaraq daha çox elan yerləşdirir və axtarışda önə çıxır.</p>
+ <div class="plans">${PLANS.map(p=>`<div class="plan ${p.id==='std'?'hot':''}"><b style="font-size:20px">${p.name}</b><span class="big">${p.price} ₼<span class="meta" style="font-size:15px"> / ay</span></span><ul>${p.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+ ${m&&m.plan===p.id?`<span class="tag g">Cari plan${p.price?' · '+fmtD(m.until)+' qədər':''}</span>`:p.price?`<button class="btn p" data-buy="${p.id}">${m&&m.plan===p.id?'Uzat':'Abunə ol'}</button>`:''}</div>`).join('')}</div>
+ <p class="note" style="margin-top:16px">Ödəniş bankın təhlükəsiz səhifəsində aparılır: kart nömrəsini orada yazırsınız, AxtarTap kart məlumatlarını görmür və saxlamır. Abunəlik 30 gün qüvvədədir.</p></div>`};
+async function buy(p){if(!S.me){after='plans';return go('login')}
+ try{const r=await api.pay(p);if(r.url&&/^https:\/\//.test(r.url)){location.href=r.url;return}await load();toast('Abunəlik aktivləşdi');go('my')}catch(x){toast(x.message)}}
+let aTab='wait',AD=null;
+V.admin=async()=>{if(!S.me||S.me.role!=='admin')return go('login');
+ try{AD=await api.admin()}catch(e){$('#app').innerHTML=`<div class="wrap"><div class="empty">${esc(e.message)}</div></div>`;return}
+ const inc=AD.pays.filter(p=>p.status==='paid').reduce((s,p)=>s+p.amount,0),subs=AD.users.filter(u=>u.plan!=='free'&&u.role!=='admin').length,wait=AD.ads.filter(a=>a.status==='wait').length;
+ const T=[['wait',`Yoxlamada (${wait})`],['ads','Bütün elanlar'],['users','İstifadəçilər'],['pays','Ödənişlər']];
+ const st={ok:'<span class="tag g">Aktiv</span>',wait:'<span class="tag">Yoxlamada</span>',no:'<span class="tag r">Rədd</span>'};
+ const adT=l=>l.length?`<table class="stack"><thead><tr><th>Elan</th><th>Sahibi</th><th>Bölmə</th><th class="num">Qiymət</th><th>Status</th><th>Əməliyyat</th></tr></thead><tbody>${l.map(a=>`<tr><td><a href="#ad-${a.id}"><b>${esc(a.title)}</b></a><br><span class="meta">${esc(String(a.desc).slice(0,90))}</span></td><td>${esc(a.seller?.name)}</td><td>${esc(CAT(a.cat)?.[1])} › ${esc(a.sub)}</td><td class="num">${money(a.price)}</td><td>${st[a.status]||''}</td><td>${a.status!=='ok'?`<button class="btn sm p" data-st="ok" data-id="${a.id}">Təsdiqlə</button>`:''}${a.status!=='no'?`<button class="btn sm" data-st="no" data-id="${a.id}">Rədd et</button>`:''}<button class="btn sm d" data-del="${a.id}">Sil</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Yoxlama gözləyən elan yoxdur.</div>';
+ let h='';
+ if(aTab==='wait')h=adT(AD.ads.filter(a=>a.status==='wait'));
+ if(aTab==='ads')h=adT(AD.ads);
+ if(aTab==='users')h=`<table class="stack"><thead><tr><th>Ad</th><th>E-poçt</th><th>Telefon</th><th>Plan</th><th class="num">Elan</th><th>Əməliyyat</th></tr></thead><tbody>${AD.users.map(u=>`<tr><td><b>${esc(u.name)}</b> ${u.role==='admin'?'<span class="tag">Admin</span>':''}${u.blocked?'<span class="tag r">Bloklu</span>':''}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${u.role==='admin'?'—':`<select data-plan="${u.id}" aria-label="Plan">${PLANS.map(p=>`<option value="${p.id}" ${u.plan===p.id?'selected':''}>${p.name}</option>`).join('')}</select>`}</td><td class="num">${u.ads}</td><td>${u.role!=='admin'?`<button class="btn sm ${u.blocked?'':'d'}" data-blk="${u.id}" data-v="${u.blocked?0:1}">${u.blocked?'Blokdan çıxar':'Blokla'}</button>`:''}</td></tr>`).join('')}</tbody></table>`;
+ if(aTab==='pays')h=AD.pays.length?`<table class="stack"><thead><tr><th>Tarix</th><th>İstifadəçi</th><th>Plan</th><th class="num">Məbləğ</th><th>Status</th><th>Ref</th></tr></thead><tbody>${AD.pays.map(p=>`<tr><td>${fmtD(p.date)}</td><td>${esc(p.name)}</td><td>${esc(PL(p.plan).name)}</td><td class="num">${money(p.amount)}</td><td>${p.status==='paid'?'<span class="tag g">Ödənilib</span>':'<span class="tag n">Gözləyir</span>'}</td><td>${esc(p.ref)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Ödəniş yoxdur.</div>';
+ $('#app').innerHTML=`<div class="wrap"><h2 style="font-size:30px">Admin paneli</h2>
+ <div class="stats">${[[AD.ads.length,'Ümumi elan'],[wait,'Yoxlama gözləyir'],[AD.users.length,'İstifadəçi'],[subs,'Aktiv abunəçi'],[money(inc),'Ümumi gəlir']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+ <div class="tabs">${T.map(t=>`<button class="btn sm ${aTab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div><div class="scroll">${h}</div>
+ <p style="margin-top:20px"><a class="btn" href="#my">Admin profili və şifrə</a> ${api.local?'<button class="btn d" id="rst">Önizləmə məlumatlarını sıfırla</button>':''}</p></div>`;
+ const r=$('#rst');r&&(r.onclick=()=>{if(!r.dataset.c){r.dataset.c=1;r.textContent='Əminsiniz? Yenidən basın';return}api.reset();location.hash='#home';location.reload()})};
+V.rules=()=>{$('#app').innerHTML=`<div class="wrap"><div class="card" style="max-width:760px"><h2>Saytın qaydaları</h2><ul><li>Hər elan bir mal və ya xidmət haqqında olmalıdır.</li><li>Qiymət və təsvir real olmalıdır, saxta elanlar silinir.</li><li>Qadağan olunmuş mallar, aldadıcı və təhqiredici məzmun qəbul edilmir.</li><li>Eyni elanı təkrar yerləşdirmək olmaz.</li><li>Qaydaları pozan hesablar bloklanır.</li></ul></div></div>`};
+
+function go(v){if(location.hash.slice(1)===v)route();else location.hash=v}
+async function route(){const h=location.hash.slice(1)||'home';header();scrollTo(0,0);
+ let m;if((m=h.match(/^ad-(\d+)$/)))return V.ad(+m[1]);if((m=h.match(/^c-([a-z]+)$/))){if(F._c!==m[1]){F.sub='';F._c=m[1]}return V.c(m[1])}
+ F.sub='';F._c=null;(V[h]||V.home)()}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-fav],[data-type],[data-sub],[data-buy],[data-del],[data-st],[data-tab],[data-blk]');if(!t)return;const d=t.dataset;
+ if(d.fav){e.preventDefault();const id=+d.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];ls.set('favs',favs);toast(favs.includes(id)?'Seçilmişlərə əlavə olundu':'Seçilmişlərdən çıxarıldı');route()}
+ else if('type'in d){F.type=d.type;route()}else if('sub'in d){F.sub=d.sub;route()}
+ else if(d.buy)buy(d.buy)
+ else if(d.del){if(!t.dataset.c){t.dataset.c=1;t.textContent='Silinsin? Yenidən basın';return}try{await api.del(d.del);await load();toast('Elan silindi');location.hash.startsWith('#ad-')?go('my'):route()}catch(x){toast(x.message)}}
+ else if(d.st){try{await api.setStatus(d.id,d.st);await load();toast(d.st==='ok'?'Elan təsdiqləndi':'Elan rədd edildi');route()}catch(x){toast(x.message)}}
+ else if(d.tab){aTab=d.tab;route()}
+ else if(d.blk){try{await api.setUser(d.blk,{blocked:+d.v});route()}catch(x){toast(x.message)}}});
+document.addEventListener('change',async e=>{const s=e.target.closest('[data-plan]');if(!s)return;try{await api.setUser(s.dataset.plan,{plan:s.value});toast('Plan dəyişdirildi');route()}catch(x){toast(x.message)}});
+
+(async()=>{try{await load()}catch(e){api=Local;$('#demo').hidden=false;await load()}
+ if(location.hash==='#paid'){toast('Ödəniş qəbul edildi, abunəlik aktivdir');location.hash='my';return}
+ route();
+ if('serviceWorker'in navigator&&!api.local){try{navigator.serviceWorker.register('sw.js')}catch(e){}}})();
+}
+</script>
+</body>
+</html>
